@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abu-Suhailat Fashion House - Premium Northern Nigerian traditional fashion, modest Ankara, Lace, and Shadda in Kano.">
+    <title>Abu-Suhailat Fashion House | Northern Nigerian Luxury</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+            <a href="#" class="logo brand-font" onclick="showView('home')">Abu-Suhailat</a>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-view="home" onclick="showView('home')">Home</a></li>
+                    <li><a href="#" class="nav-link" data-view="shop" onclick="showView('shop')">Shop</a></li>
+                    <li><a href="#" class="nav-link" data-view="custom" onclick="showView('custom')">Custom Style</a></li>
+                    <li><a href="#" class="nav-link" data-view="measurements" onclick="showView('measurements')">My Size</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home View -->
+        <section id="home" class="view active">
+            <div class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('hero.png');">
+                <div class="hero-content">
+                    <p>Northern Nigerian Elegance</p>
+                    <h1 class="brand-font">Abu-Suhailat Fashion House</h1>
+                    <button class="btn-primary" onclick="showView('shop')">Shop the Collection</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop View -->
+        <section id="shop" class="view" style="padding-top: 100px;">
+            <div class="container">
+                <header style="position: static; background: transparent; border: none; backdrop-filter: none; text-align: center; margin-bottom: 2rem; height: auto;">
+                    <h2 class="brand-font" style="font-size: 3rem; color: var(--gold); margin-bottom: 0.5rem;">The Collection</h2>
+                    <p style="color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; font-size: 0.85rem;">Exquisite Traditional Masterpieces</p>
+                </header>
+                <div class="shop-grid" id="product-list">
+                    <!-- Products will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail View -->
+        <section id="product-detail" class="view">
+            <div class="container">
+                <button onclick="showView('shop')" style="color: var(--gold); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-arrow-left"></i> Back to Shop
+                </button>
+                <div id="detail-container">
+                    <!-- Detail content injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Measurements View / Profile -->
+        <section id="measurements" class="view">
+            <div class="container" style="max-width: 800px;">
+                <h2 class="brand-font" style="font-size: 3rem; text-align: center; margin-bottom: 1rem; color: var(--gold);">Your Measurements</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 3rem;">Save your measurements for a perfect custom fit.</p>
+                
+                <div class="measurement-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Bust (inches)</label>
+                            <input type="number" id="m-bust" placeholder="Enter bust measurement">
+                        </div>
+                        <div class="form-group">
+                            <label>Waist (inches)</label>
+                            <input type="number" id="m-waist" placeholder="Enter waist measurement">
+                        </div>
+                        <div class="form-group">
+                            <label>Hips (inches)</label>
+                            <input type="number" id="m-hips" placeholder="Enter hips measurement">
+                        </div>
+                        <div class="form-group">
+                            <label>Shoulder (inches)</label>
+                            <input type="number" id="m-shoulder" placeholder="Enter shoulder width">
+                        </div>
+                        <div class="form-group">
+                            <label>Sleeve Length (inches)</label>
+                            <input type="number" id="m-sleeve" placeholder="Enter sleeve length">
+                        </div>
+                        <div class="form-group">
+                            <label>Dress Length (inches)</label>
+                            <input type="number" id="m-length" placeholder="Enter desired dress length">
+                        </div>
+                    </div>
+                    <button class="btn-primary" style="width: 100%;" onclick="saveMeasurements()">Save Measurements</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Style View -->
+        <section id="custom" class="view">
+            <div class="container" style="max-width: 800px;">
+                <h2 class="brand-font" style="font-size: 3rem; text-align: center; margin-bottom: 1rem; color: var(--gold);">Bring Your Vision</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 3rem;">Have a specific style in mind? Describe it below and we will bring it to life.</p>
+                
+                <div class="measurement-form">
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label>Describe your desired style</label>
+                        <textarea id="custom-description" style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--glass); padding: 1rem; color: var(--white); outline: none; min-height: 150px; resize: vertical;" placeholder="e.g. A floor-length Ankara mermaid gown with exaggerated sleeves and crystal embroidery..."></textarea>
+                    </div>
+                    <div style="background: rgba(212, 175, 55, 0.1); padding: 1.5rem; border-radius: 4px; border: 1px dashed var(--gold); margin-bottom: 2rem; text-align: center;">
+                        <p style="font-size: 0.9rem; color: var(--gold);">Tip: After clicking the button below, you can also send a reference picture directly on WhatsApp!</p>
+                    </div>
+                    <button class="whatsapp-btn" onclick="sendCustomRequest()">
+                        <i class="fab fa-whatsapp"></i> Send Style Inquiry
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 0; border-top: 1px solid var(--glass); margin-top: 4rem; text-align: center;">
+        <div class="container">
+            <div class="logo brand-font" style="margin-bottom: 1.5rem; display: block;">Abu-Suhailat</div>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">Crafting elegance for the sophisticated woman. Based in Kano, we specialize in high-end modest fashion, Ankara, Lace, and Shadda.</p>
+            <div style="display: flex; justify-content: center; gap: 2rem; font-size: 1.5rem; margin-bottom: 2rem;">
+                <a href="https://wa.me/09031314133" style="color: var(--gold);"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">&copy; 2026 Abu-Suhailat Fashion House. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
